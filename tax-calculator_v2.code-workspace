@@ -1,0 +1,175 @@
+{
+    "folders": [
+        {
+            "path": ".",
+            "name": "US Tax Calculator"
+        }
+    ],
+    "settings": {
+        "python.linting.enabled": true,
+        "python.linting.pylintEnabled": true,
+        "python.formatting.provider": "black",
+        "python.testing.pytestEnabled": true,
+        "python.testing.unittestEnabled": false,
+        "python.testing.pytestArgs": [
+            "tests"
+        ],
+        "editor.formatOnSave": true,
+        "editor.rulers": [
+            88
+        ],
+        "files.exclude": {
+            "**/__pycache__": true,
+            "**/*.pyc": true,
+            ".pytest_cache": true,
+            ".coverage": true,
+            "htmlcov": true,
+            "*.egg-info": true
+        },
+        "python.analysis.typeCheckingMode": "basic",
+        "python.analysis.autoImportCompletions": true
+    },
+    "launch": {
+        "version": "0.2.0",
+        "configurations": [
+            {
+                "name": "Python: Current File",
+                "type": "python",
+                "request": "launch",
+                "program": "${file}",
+                "console": "integratedTerminal"
+            },
+            {
+                "name": "Python: Main Example",
+                "type": "python",
+                "request": "launch",
+                "program": "${workspaceFolder}/main.py",
+                "console": "integratedTerminal"
+            },
+            {
+                "name": "Python: Debug Tests",
+                "type": "python",
+                "request": "launch",
+                "module": "pytest",
+                "args": [
+                    "-v",
+                    "tests/"
+                ],
+                "console": "integratedTerminal"
+            }
+        ]
+    },
+    "extensions": {
+        "recommendations": [
+            "ms-python.python",
+            "ms-python.vscode-pylance",
+            "ms-python.black-formatter",
+            "ms-toolsai.jupyter",
+            "streetsidesoftware.code-spell-checker",
+            "eamodio.gitlens",
+            "njpwerner.autodocstring",
+            "visualstudioexptteam.vscodeintellicode"
+        ]
+    },
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "Run Tests",
+                "type": "shell",
+                "command": "python -m pytest tests/ -v",
+                "group": {
+                    "kind": "test",
+                    "isDefault": true
+                },
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared",
+                    "showReuseMessage": true,
+                    "clear": false
+                }
+            },
+            {
+                "label": "Run Tests with Coverage",
+                "type": "shell",
+                "command": "python -m pytest tests/ --cov=tax_calculator --cov-report=html",
+                "group": "test",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared",
+                    "showReuseMessage": true,
+                    "clear": false
+                }
+            },
+            {
+                "label": "Format Code",
+                "type": "shell",
+                "command": "python -m black tax_calculator/ tests/",
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared",
+                    "showReuseMessage": true,
+                    "clear": false
+                }
+            },
+            {
+                "label": "Lint Code",
+                "type": "shell",
+                "command": "python -m pylint tax_calculator/",
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared",
+                    "showReuseMessage": true,
+                    "clear": false
+                }
+            },
+            {
+                "label": "Install Dependencies",
+                "type": "shell",
+                "command": "pip install -r requirements.txt",
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared",
+                    "showReuseMessage": true,
+                    "clear": false
+                }
+            },
+            {
+                "label": "Create Virtual Environment",
+                "type": "shell",
+                "command": "python -m venv venv",
+                "windows": {
+                    "command": "python -m venv venv && .\\venv\\Scripts\\activate"
+                },
+                "linux": {
+                    "command": "python3 -m venv venv && source venv/bin/activate"
+                },
+                "osx": {
+                    "command": "python3 -m venv venv && source venv/bin/activate"
+                },
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared",
+                    "showReuseMessage": true,
+                    "clear": false
+                }
+            }
+        ]
+    }
+}
