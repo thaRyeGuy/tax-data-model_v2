@@ -1,5 +1,5 @@
 # tests/test_deductions.py
-"""Tests for deduction calculations"""
+# Tests for deduction calculations#
 
 import pytest
 from datetime import date
@@ -13,10 +13,10 @@ from tax_calculator import ValidatedTaxpayer
 
 
 class TestDeductionCalculations:
-    """Test deduction calculation functions"""
+    # Test deduction calculation functions#
 
     def test_standard_deduction_single(self):
-        """Test standard deduction for single filer"""
+        # Test standard deduction for single filer#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)
@@ -26,7 +26,7 @@ class TestDeductionCalculations:
         assert deduction == 14600
 
     def test_standard_deduction_married_jointly(self):
-        """Test standard deduction for married filing jointly"""
+        # Test standard deduction for married filing jointly#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789",
@@ -38,7 +38,7 @@ class TestDeductionCalculations:
         assert deduction == 29200
 
     def test_standard_deduction_elderly(self):
-        """Test additional standard deduction for elderly"""
+        # Test additional standard deduction for elderly#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789",
@@ -52,7 +52,7 @@ class TestDeductionCalculations:
         assert deduction == 16550
 
     def test_itemized_deductions_basic(self):
-        """Test basic itemized deductions"""
+        # Test basic itemized deductions#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)
@@ -72,7 +72,7 @@ class TestDeductionCalculations:
         assert itemized == 20000
 
     def test_itemized_salt_cap(self):
-        """Test SALT deduction cap"""
+        # Test SALT deduction cap#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)
@@ -91,7 +91,7 @@ class TestDeductionCalculations:
         assert itemized == 15000
 
     def test_medical_expense_floor(self):
-        """Test medical expense AGI floor"""
+        # Test medical expense AGI floor#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)
@@ -107,7 +107,7 @@ class TestDeductionCalculations:
         assert itemized == 2500
 
     def test_qbi_deduction_basic(self):
-        """Test basic QBI deduction"""
+        # Test basic QBI deduction#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)
@@ -124,7 +124,7 @@ class TestDeductionCalculations:
         assert qbi == 7000
 
     def test_total_deductions_standard(self):
-        """Test total deductions with standard deduction"""
+        # Test total deductions with standard deduction#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)

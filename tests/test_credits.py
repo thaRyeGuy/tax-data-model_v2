@@ -1,5 +1,5 @@
 # tests/test_credits.py
-"""Tests for tax credit calculations"""
+# Tests for tax credit calculations#
 
 import pytest
 from tax_calculator.calculations.credits import (
@@ -12,10 +12,10 @@ from datetime import date
 
 
 class TestCreditCalculations:
-    """Test credit calculation functions"""
+    # Test credit calculation functions#
 
     def test_child_tax_credit_no_phase_out(self):
-        """Test child tax credit without phase-out"""
+        # Test child tax credit without phase-out#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)
@@ -31,7 +31,7 @@ class TestCreditCalculations:
         assert refundable == 3400
 
     def test_child_tax_credit_with_phase_out(self):
-        """Test child tax credit with phase-out"""
+        # Test child tax credit with phase-out#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)
@@ -47,7 +47,7 @@ class TestCreditCalculations:
         assert refundable == 1500  # Capped at credit amount
 
     def test_education_credits(self):
-        """Test education credit calculations"""
+        # Test education credit calculations#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)
@@ -61,7 +61,7 @@ class TestCreditCalculations:
         assert refundable == 1000  # 2500 * 0.4
 
     def test_apply_credits_nonrefundable_only(self):
-        """Test applying only non-refundable credits"""
+        # Test applying only non-refundable credits#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)
@@ -76,7 +76,7 @@ class TestCreditCalculations:
         assert final_tax == 4000
 
     def test_apply_credits_with_refundable(self):
-        """Test applying refundable credits"""
+        # Test applying refundable credits#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)

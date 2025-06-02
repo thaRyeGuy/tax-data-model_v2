@@ -1,5 +1,5 @@
 # tests/test_engine.py
-"""Integration tests for tax calculation engine"""
+#Integration tests for tax calculation engine#
 
 import pytest
 from datetime import date
@@ -7,10 +7,10 @@ from tax_calculator import ValidatedTaxpayer, TaxCalculatorEngine, ValidationErr
 
 
 class TestTaxCalculatorEngine:
-    """Test the main tax calculation engine"""
+    #Test the main tax calculation engine#
 
     def test_simple_single_taxpayer(self):
-        """Test simple single taxpayer calculation"""
+        #Test simple single taxpayer calculation#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)
@@ -28,7 +28,7 @@ class TestTaxCalculatorEngine:
         assert results["effective_tax_rate"] > 0
 
     def test_married_with_children(self):
-        """Test married couple with children"""
+        #Test married couple with children#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789",
@@ -71,7 +71,7 @@ class TestTaxCalculatorEngine:
         )  # Credits applied
 
     def test_self_employed_with_qbi(self):
-        """Test self-employed taxpayer with QBI deduction"""
+        #Test self-employed taxpayer with QBI deduction#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1988, 1, 1)
@@ -88,7 +88,7 @@ class TestTaxCalculatorEngine:
         assert results["agi"] < 80000  # Reduced by SE tax deduction
 
     def test_high_income_with_amt(self):
-        """Test high income taxpayer subject to AMT"""
+        #Test high income taxpayer subject to AMT#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1980, 1, 1)
@@ -113,7 +113,7 @@ class TestTaxCalculatorEngine:
         assert results["income_tax"] >= results["regular_tax"]  # May pay AMT
 
     def test_refund_scenario(self):
-        """Test scenario resulting in refund"""
+        #Test scenario resulting in refund#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1995, 1, 1)
@@ -128,7 +128,7 @@ class TestTaxCalculatorEngine:
         assert results["refund_or_owed"] > 0  # Positive means refund
 
     def test_missing_required_data(self):
-        """Test calculation with missing required data"""
+        #Test calculation with missing required data#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789",

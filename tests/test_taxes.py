@@ -1,5 +1,5 @@
 # tests/test_taxes.py
-"""Tests for tax calculations"""
+#Tests for tax calculations#
 
 import pytest
 from tax_calculator.calculations.taxes import (
@@ -13,16 +13,16 @@ from datetime import date
 
 
 class TestTaxCalculations:
-    """Test tax calculation functions"""
+    #Test tax calculation functions#
 
     def test_calculate_tax_single_bracket_1(self):
-        """Test tax calculation in first bracket"""
+        #Test tax calculation in first bracket#
         tax = calculate_tax_on_ordinary_income(10000, "single")
         # 10000 * 0.10 = 1000
         assert tax == 1000
 
     def test_calculate_tax_single_bracket_2(self):
-        """Test tax calculation spanning two brackets"""
+        #Test tax calculation spanning two brackets#
         tax = calculate_tax_on_ordinary_income(50000, "single")
         # First bracket: 11600 * 0.10 = 1160
         # Second bracket: (47150 - 11600) * 0.12 = 4266
@@ -31,7 +31,7 @@ class TestTaxCalculations:
         assert tax == 6053
 
     def test_calculate_capital_gains_zero_rate(self):
-        """Test capital gains at 0% rate"""
+        #Test capital gains at 0% rate#
         cg_tax = calculate_capital_gains_tax(
             ordinary_income=30000,
             ltcg=10000,
@@ -43,7 +43,7 @@ class TestTaxCalculations:
         assert cg_tax == 0
 
     def test_calculate_capital_gains_mixed_rates(self):
-        """Test capital gains spanning multiple rates"""
+        #Test capital gains spanning multiple rates#
         cg_tax = calculate_capital_gains_tax(
             ordinary_income=45000, ltcg=10000, qualified_divs=0, filing_status="single"
         )
@@ -54,7 +54,7 @@ class TestTaxCalculations:
         assert pytest.approx(cg_tax, rel=1e-2) == 1196.25
 
     def test_calculate_regular_tax_comprehensive(self):
-        """Test comprehensive regular tax calculation"""
+        #Test comprehensive regular tax calculation#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)
@@ -73,7 +73,7 @@ class TestTaxCalculations:
         assert regular_tax > 9000  # Approximate check
 
     def test_calculate_amt_low_income(self):
-        """Test AMT for low income (no AMT)"""
+        #Test AMT for low income (no AMT)#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)
@@ -85,7 +85,7 @@ class TestTaxCalculations:
         assert amt < 1000
 
     def test_calculate_amt_high_income(self):
-        """Test AMT for high income"""
+        #Test AMT for high income#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)

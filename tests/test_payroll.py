@@ -1,5 +1,5 @@
 # tests/test_payroll.py
-"""Tests for payroll and self-employment tax calculations"""
+#Tests for payroll and self-employment tax calculations#
 
 import pytest
 from tax_calculator.calculations.payroll import (
@@ -12,10 +12,10 @@ from datetime import date
 
 
 class TestPayrollCalculations:
-    """Test payroll tax calculation functions"""
+    #Test payroll tax calculation functions#
 
     def test_self_employment_tax_base_below_cap(self):
-        """Test SE tax for income below SS wage base"""
+        #Test SE tax for income below SS wage base#
         se_income = 50000
         se_tax = calculate_self_employment_tax_base(se_income)
 
@@ -26,7 +26,7 @@ class TestPayrollCalculations:
         assert pytest.approx(se_tax, rel=1e-2) == 7064.78
 
     def test_self_employment_tax_base_above_cap(self):
-        """Test SE tax for income above SS wage base"""
+        #Test SE tax for income above SS wage base#
         se_income = 200000
         se_tax = calculate_self_employment_tax_base(se_income)
 
@@ -37,7 +37,7 @@ class TestPayrollCalculations:
         assert pytest.approx(se_tax, rel=1e-2) == 26262.70
 
     def test_additional_medicare_tax_single(self):
-        """Test additional Medicare tax for single filer"""
+        #Test additional Medicare tax for single filer#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)
@@ -53,7 +53,7 @@ class TestPayrollCalculations:
         assert additional == 450
 
     def test_self_employment_tax_comprehensive(self):
-        """Test comprehensive SE tax calculation"""
+        #Test comprehensive SE tax calculation#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)

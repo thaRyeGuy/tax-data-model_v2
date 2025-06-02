@@ -1,5 +1,5 @@
 # tests/test_income.py
-"""Tests for income calculations"""
+#Tests for income calculations#
 
 import pytest
 from datetime import date
@@ -12,10 +12,10 @@ from tax_calculator import ValidatedTaxpayer
 
 
 class TestIncomeCalculations:
-    """Test income calculation functions"""
+    #Test income calculation functions#
 
     def test_calculate_gross_income_simple(self):
-        """Test simple gross income calculation"""
+        #Test simple gross income calculation#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)
@@ -26,7 +26,7 @@ class TestIncomeCalculations:
         assert gross_income == 51500
 
     def test_calculate_gross_income_with_capital_gains(self):
-        """Test gross income with capital gains"""
+        #Test gross income with capital gains#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)
@@ -39,7 +39,7 @@ class TestIncomeCalculations:
         assert gross_income == 67000
 
     def test_taxable_social_security_single_low_income(self):
-        """Test Social Security taxation for single low income"""
+        #Test Social Security taxation for single low income#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1960, 1, 1)
@@ -50,7 +50,7 @@ class TestIncomeCalculations:
         assert taxable_ss == 0
 
     def test_taxable_social_security_single_mid_income(self):
-        """Test Social Security taxation for single mid income"""
+        #Test Social Security taxation for single mid income#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1960, 1, 1)
@@ -63,7 +63,7 @@ class TestIncomeCalculations:
         assert taxable_ss == 5000
 
     def test_calculate_agi_with_deductions(self):
-        """Test AGI calculation with above-the-line deductions"""
+        #Test AGI calculation with above-the-line deductions#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)
@@ -78,7 +78,7 @@ class TestIncomeCalculations:
         assert agi == 62500
 
     def test_calculate_agi_with_self_employment(self):
-        """Test AGI with self-employment income"""
+        #Test AGI with self-employment income#
         taxpayer = ValidatedTaxpayer()
         taxpayer.set_personal_info(
             ssn="123-45-6789", filing_status="single", date_of_birth=date(1990, 1, 1)
