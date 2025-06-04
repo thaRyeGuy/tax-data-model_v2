@@ -1,0 +1,377 @@
+<!-- templates/ira_analyzer.html -->
+{% extends "base.html" %}
+
+{% block title %}IRA Distribution Analyzer - 2025 Tax Year{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">IRA Distribution Analyzer - 2025 Tax Year</h1>
+    <p class="lead">Analyze the tax impact of IRA distributions taken in 2025 (filed April 2026)</p>
+    
+    <div class="alert alert-info">
+        <i class="fas fa-info-circle"></i> This tool analyzes IRA distributions for the <strong>2025 tax year</strong> 
+        that you'll file in <strong>April 2026</strong>. Enter your expected 2025 income and compare different 
+        distribution scenarios.
+    </div>
+    
+    <form id="iraAnalysisForm">
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Personal Information -->
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-user"></i> Personal Information
+                            <button type="button" class="btn btn-sm btn-light float-end" id="loadSavedData">
+                                <i class="fas fa-download"></i> Load Saved Data
+                            </button>
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="ssn" class="form-label">SSN</label>
+                                <input type="text" class="form-control" id="ssn" 
+                                       placeholder="123-45-6789" required
+                                       value="{{ saved_data.personal_info.ssn if saved_data else '' }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="filing_status" class="form-label">Filing Status</label>
+                                <select class="form-select" id="filing_status" required>
+                                    <option value="">Select...</option>
+                                    <option value="single">Single</option>
+                                    <option value="married_filing_jointly">Married Filing Jointly</option>
+                                    <option value="married_filing_separately">Married Filing Separately</option>
+                                    <option value="head_of_household">Head of Household</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="date_of_birth" class="form-label">Date of Birth</label>
+                                <input type="date" class="form-control" id="date_of_birth" required
+                                       value="{{ saved_data.personal_info.date_of_birth if saved_data else '' }}">
+                                <small class="form-text text-muted">
+                                    Your age determines if the 10% early withdrawal penalty applies
+                                </small>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Age Status for 2025</label>
+                                <div id="age_status" class="form-control-plaintext">
+                                    <span class="text-muted">Enter date of birth to see age status</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2025 Income Projection -->
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-dollar-sign"></i> 2025 Income Projection
+                            <small class="text-white-50">(Without IRA Distributions)</small>
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="wages" class="form-label">Wages & Salaries</label>
+                                <input type="number" class="form-control" id="wages" 
+                                       placeholder="0" min="0" step="1000">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="interest" class="form-label">Interest Income</label>
+                                <input type="number" class="form-control" id="interest" 
+                                       placeholder="0" min="0" step="100">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="dividends" class="form-label">Total Dividends</label>
+                                <input type="number" class="form-control" id="dividends" 
+                                       placeholder="0" min="0" step="100">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="qualified_dividends" class="form-label">Qualified Dividends</label>
+                                <input type="number" class="form-control" id="qualified_dividends" 
+                                       placeholder="0" min="0" step="100">
+                                <small class="form-text text-muted">Must be less than or equal to total dividends</small>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="capital_gains_long" class="form-label">Long-term Capital Gains</label>
+                                <input type="number" class="form-control" id="capital_gains_long" 
+                                       placeholder="0" step="100">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="business_income" class="form-label">Business Income (Schedule C)</label>
+                                <input type="number" class="form-control" id="business_income" 
+                                       placeholder="0" step="1000">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="other_retirement" class="form-label">Other Retirement Distributions</label>
+                                <input type="number" class="form-control" id="other_retirement" 
+                                       placeholder="0" min="0" step="1000">
+                                <small class="form-text text-muted">401(k), pension, etc. (not including IRA being analyzed)</small>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="social_security" class="form-label">Social Security Benefits</label>
+                                <input type="number" class="form-control" id="social_security" 
+                                       placeholder="0" min="0" step="100">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- IRA Distribution Scenarios -->
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">
+                            <i class="fas fa-piggy-bank"></i> IRA Distribution Scenarios to Compare
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted mb-3">
+                            Add different distribution amounts to see their tax impact. 
+                            Each scenario shows the total cost including taxes and penalties.
+                        </p>
+                        
+                        <div id="scenarios_container">
+                            <!-- Scenarios will be dynamically added here -->
+                        </div>
+                        
+                        <button type="button" class="btn btn-secondary" id="addScenario">
+                            <i class="fas fa-plus"></i> Add Scenario
+                        </button>
+                        
+                        <!-- Common scenarios -->
+                        <div class="mt-3">
+                            <small class="text-muted">Quick add common scenarios:</small>
+                            <div class="btn-group btn-group-sm" role="group">
+                                <button type="button" class="btn btn-outline-secondary" onclick="addQuickScenario(10000)">$10k</button>
+                                <button type="button" class="btn btn-outline-secondary" onclick="addQuickScenario(25000)">$25k</button>
+                                <button type="button" class="btn btn-outline-secondary" onclick="addQuickScenario(50000)">$50k</button>
+                                <button type="button" class="btn btn-outline-secondary" onclick="addQuickScenario(75000)">$75k</button>
+                                <button type="button" class="btn btn-outline-secondary" onclick="addQuickScenario(100000)">$100k</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2025 Deductions -->
+                <div class="card mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-receipt"></i> 2025 Projected Deductions
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="deduction_type" 
+                                       id="standard_deduction" value="standard" checked>
+                                <label class="form-check-label" for="standard_deduction">
+                                    Standard Deduction
+                                </label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="deduction_type" 
+                                       id="itemized_deduction" value="itemized">
+                                <label class="form-check-label" for="itemized_deduction">
+                                    Itemized Deductions
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div id="itemized_section" style="display: none;">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="state_local_taxes" class="form-label">State & Local Taxes</label>
+                                    <input type="number" class="form-control" id="state_local_taxes" 
+                                           placeholder="0" min="0" max="10000" step="100">
+                                    <small class="form-text text-muted">Maximum $10,000</small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="mortgage_interest" class="form-label">Mortgage Interest</label>
+                                    <input type="number" class="form-control" id="mortgage_interest" 
+                                           placeholder="0" min="0" step="100">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="charitable" class="form-label">Charitable Contributions</label>
+                                    <input type="number" class="form-control" id="charitable" 
+                                           placeholder="0" min="0" step="100">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="medical" class="form-label">Medical Expenses</label>
+                                    <input type="number" class="form-control" id="medical" 
+                                           placeholder="0" min="0" step="100">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2025 Tax Payments -->
+                <div class="card mb-4">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-hand-holding-usd"></i> 2025 Tax Payments
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="federal_withheld" class="form-label">Federal Tax Withheld (W-2)</label>
+                                <input type="number" class="form-control" id="federal_withheld" 
+                                       placeholder="0" min="0" step="100">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="estimated_payments" class="form-label">2025 Estimated Tax Payments</label>
+                                <input type="number" class="form-control" id="estimated_payments" 
+                                       placeholder="0" min="0" step="100">
+                            </div>
+                        </div>
+                        <small class="text-muted">
+                            <i class="fas fa-info-circle"></i> IRA withholding is specified per scenario above
+                        </small>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-chart-line"></i> Analyze IRA Distribution Impact
+                </button>
+                <button type="button" class="btn btn-secondary btn-lg ms-2" id="saveData">
+                    <i class="fas fa-save"></i> Save My Data
+                </button>
+            </div>
+            
+            <!-- Results Sidebar -->
+            <div class="col-lg-4">
+                <div class="card sticky-top" style="top: 20px;">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-bar"></i> Analysis Results
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="results_section" style="display: none;">
+                            <!-- Results will be populated here -->
+                        </div>
+                        
+                        <div id="no_results" class="text-center text-muted py-5">
+                            <i class="fas fa-calculator fa-3x mb-3"></i>
+                            <p>Add distribution scenarios and click "Analyze" to see your 2025 tax impact</p>
+                            <p class="small">Results show what you'll owe or receive when filing in April 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Scenario Template -->
+<template id="scenario_template">
+    <div class="scenario-item card mb-3">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="mb-0">Scenario <span class="scenario-number"></span></h6>
+                <button type="button" class="btn btn-sm btn-danger remove-scenario">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Distribution Amount</label>
+                    <div class="input-group">
+                        <span class="input-group-text">$</span>
+                        <input type="number" class="form-control scenario-amount" 
+                               placeholder="0" min="0" step="1000" required>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Distribution Date</label>
+                    <input type="date" class="form-control scenario-date" 
+                           min="2025-01-01" max="2025-12-31" value="2025-07-01">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Tax Withholding</label>
+                    <select class="form-select scenario-withholding">
+                        <option value="0">0% - No withholding</option>
+                        <option value="0.10">10%</option>
+                        <option value="0.20" selected>20% - Standard</option>
+                        <option value="0.25">25%</option>
+                        <option value="0.30">30%</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="penalty-exemptions">
+                <label class="form-label">10% Early Withdrawal Penalty Exemptions:</label>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-check">
+                            <input class="form-check-input scenario-exemption" type="checkbox" 
+                                   value="first_home" id="first_home_">
+                            <label class="form-check-label" for="first_home_">
+                                First-time home purchase ($10k max)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input scenario-exemption" type="checkbox" 
+                                   value="education" id="education_">
+                            <label class="form-check-label" for="education_">
+                                Higher education expenses
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input scenario-exemption" type="checkbox" 
+                                   value="medical" id="medical_">
+                            <label class="form-check-label" for="medical_">
+                                Medical expenses > 7.5% AGI
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-check">
+                            <input class="form-check-input scenario-exemption" type="checkbox" 
+                                   value="disability" id="disability_">
+                            <label class="form-check-label" for="disability_">
+                                Total and permanent disability
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input scenario-exemption" type="checkbox" 
+                                   value="unemployed_health_insurance" id="unemployed_health_">
+                            <label class="form-check-label" for="unemployed_health_">
+                                Health insurance while unemployed
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- Results Modal -->
+<div class="modal fade" id="resultsModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Detailed Analysis Results</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="detailedResults">
+                <!-- Detailed results will be shown here -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="exportResults()">
+                    <i class="fas fa-download"></i> Export Results
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/ira_analyzer_2025.js') }}"></script>
+{% endblock %}

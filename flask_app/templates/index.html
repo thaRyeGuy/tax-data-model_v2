@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="text-center mb-5">
+                <h1 class="display-4">IRA Distribution Tax Analyzer</h1>
+                <p class="lead">Analyze your 2025 IRA distributions for April 2026 filing</p>
+            </div>
+
+            <div class="card">
+                <div class="card-body text-center">
+                    <i class="fas fa-piggy-bank fa-3x text-primary mb-3"></i>
+                    <h3>IRA Distribution Analyzer</h3>
+                    <p>Compare different IRA withdrawal scenarios to see the tax impact and find the most efficient
+                        distribution amount.</p>
+                    <a href="/ira-analyzer" class="btn btn-primary btn-lg">
+                        Start Analysis
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-4 text-center text-muted">
+                <p><strong>Disclaimer:</strong> This tool is for educational purposes only. Consult a tax professional
+                    for advice.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
