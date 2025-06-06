@@ -31,8 +31,7 @@
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <label for="ssn" class="form-label">SSN</label>
-                                <input type="text" class="form-control" id="ssn" placeholder="123-45-6789" required
-                                    value="{{ saved_data.personal_info.ssn if saved_data else '' }}">
+                                <input type="text" class="form-control" id="ssn" placeholder="123-45-6789" required>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label for="filing_status" class="form-label">Filing Status</label>
@@ -47,8 +46,7 @@
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label for="date_of_birth" class="form-label">Date of Birth</label>
-                                <input type="date" class="form-control" id="date_of_birth" required
-                                    value="{{ saved_data.personal_info.date_of_birth if saved_data else '' }}">
+                                <input type="date" class="form-control" id="date_of_birth" required>
                                 <small class="form-text text-muted">
                                     Your age determines if the 10% early withdrawal penalty applies
                                 </small>
@@ -99,9 +97,10 @@
                     <div class="card-body">
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label for="wages" class="form-label">Wages & Salaries</label>
+                                <label for="wages" class="form-label">Wages & Salaries (W-2)</label>
                                 <input type="number" class="form-control" id="wages" placeholder="0" min="0"
                                     step="1000">
+                                <small class="text-muted">Total W-2 wages before deductions</small>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label for="interest" class="form-label">Interest Income</label>
@@ -117,8 +116,7 @@
                                 <label for="qualified_dividends" class="form-label">Qualified Dividends</label>
                                 <input type="number" class="form-control" id="qualified_dividends" placeholder="0"
                                     min="0" step="100">
-                                <small class="form-text text-muted">Must be less than or equal to total
-                                    dividends</small>
+                                <small class="form-text text-muted">Must be ≤ total dividends</small>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label for="capital_gains_long" class="form-label">Long-term Capital Gains</label>
@@ -134,7 +132,7 @@
                                 <label for="other_retirement" class="form-label">Other Retirement Distributions</label>
                                 <input type="number" class="form-control" id="other_retirement" placeholder="0" min="0"
                                     step="1000">
-                                <small class="form-text text-muted">401(k), pension, etc. (not including IRA being
+                                <small class="form-text text-muted">401(k), pension, etc. (not the IRA being
                                     analyzed)</small>
                             </div>
                             <div class="col-md-6 mb-3">
@@ -146,9 +144,89 @@
                     </div>
                 </div>
 
-                <!-- IRA Distribution Scenarios -->
+                <!-- Above-the-Line Deductions -->
                 <div class="card mb-4">
                     <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">
+                            <i class="fas fa-minus-circle"></i> Above-the-Line Deductions (Adjustments to Income)
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted">These deductions reduce your AGI and are available even if you take the
+                            standard deduction</p>
+
+                        <h6>Retirement Contributions</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-4 mb-3">
+                                <label for="traditional_401k" class="form-label">Traditional 401(k)/403(b)</label>
+                                <input type="number" class="form-control" id="traditional_401k" placeholder="0" min="0"
+                                    max="23000" step="100">
+                                <small class="text-muted">2025 limit: $23,000 ($30,500 if 50+)</small>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="traditional_ira" class="form-label">Traditional IRA</label>
+                                <input type="number" class="form-control" id="traditional_ira" placeholder="0" min="0"
+                                    max="7000" step="100">
+                                <small class="text-muted">2025 limit: $7,000 ($8,000 if 50+)</small>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="sep_ira" class="form-label">SEP-IRA (Self-Employed)</label>
+                                <input type="number" class="form-control" id="sep_ira" placeholder="0" min="0"
+                                    step="1000">
+                                <small class="text-muted">Up to 25% of self-employment income</small>
+                            </div>
+                        </div>
+
+                        <h6>Health-Related Deductions</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-4 mb-3">
+                                <label for="hsa_contribution" class="form-label">HSA Contributions</label>
+                                <input type="number" class="form-control" id="hsa_contribution" placeholder="0" min="0"
+                                    step="100">
+                                <small class="text-muted">2025: $4,150 single, $8,300 family</small>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="self_employed_health" class="form-label">Self-Employed Health
+                                    Insurance</label>
+                                <input type="number" class="form-control" id="self_employed_health" placeholder="0"
+                                    min="0" step="100">
+                                <small class="text-muted">If self-employed</small>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="self_employed_ltc" class="form-label">Self-Employed LTC Insurance</label>
+                                <input type="number" class="form-control" id="self_employed_ltc" placeholder="0" min="0"
+                                    step="100">
+                                <small class="text-muted">Age-based limits apply</small>
+                            </div>
+                        </div>
+
+                        <h6>Other Above-the-Line Deductions</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-4 mb-3">
+                                <label for="student_loan_interest" class="form-label">Student Loan Interest</label>
+                                <input type="number" class="form-control" id="student_loan_interest" placeholder="0"
+                                    min="0" max="2500" step="100">
+                                <small class="text-muted">Maximum $2,500</small>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="educator_expenses" class="form-label">Educator Expenses</label>
+                                <input type="number" class="form-control" id="educator_expenses" placeholder="0" min="0"
+                                    max="300" step="50">
+                                <small class="text-muted">Maximum $300</small>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="alimony_paid" class="form-label">Alimony Paid</label>
+                                <input type="number" class="form-control" id="alimony_paid" placeholder="0" min="0"
+                                    step="100">
+                                <small class="text-muted">Pre-2019 divorces only</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IRA Distribution Scenarios -->
+                <div class="card mb-4">
+                    <div class="card-header bg-danger text-white">
                         <h5 class="mb-0">
                             <i class="fas fa-piggy-bank"></i> IRA Distribution Scenarios to Compare
                         </h5>
@@ -200,6 +278,7 @@
                                     id="standard_deduction" value="standard" checked>
                                 <label class="form-check-label" for="standard_deduction">
                                     Standard Deduction
+                                    <span class="text-muted">(2025: $14,600 single, $29,200 MFJ)</span>
                                 </label>
                             </div>
                             <div class="form-check form-check-inline">
@@ -212,27 +291,84 @@
                         </div>
 
                         <div id="itemized_section" style="display: none;">
-                            <div class="row">
+                            <h6>Tax Deductions</h6>
+                            <div class="row mb-3">
                                 <div class="col-md-6 mb-3">
-                                    <label for="state_local_taxes" class="form-label">State & Local Taxes</label>
-                                    <input type="number" class="form-control" id="state_local_taxes" placeholder="0"
-                                        min="0" max="10000" step="100">
-                                    <small class="form-text text-muted">Maximum $10,000</small>
+                                    <label for="state_income_tax" class="form-label">State Income Tax</label>
+                                    <input type="number" class="form-control salt-input" id="state_income_tax"
+                                        placeholder="0" min="0" step="100" onchange="updateSALTTotal()">
                                 </div>
                                 <div class="col-md-6 mb-3">
-                                    <label for="mortgage_interest" class="form-label">Mortgage Interest</label>
+                                    <label for="local_income_tax" class="form-label">Local Income Tax</label>
+                                    <input type="number" class="form-control salt-input" id="local_income_tax"
+                                        placeholder="0" min="0" step="100" onchange="updateSALTTotal()">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="real_estate_tax" class="form-label">Real Estate Tax</label>
+                                    <input type="number" class="form-control salt-input" id="real_estate_tax"
+                                        placeholder="0" min="0" step="100" onchange="updateSALTTotal()">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="personal_property_tax" class="form-label">Personal Property Tax</label>
+                                    <input type="number" class="form-control salt-input" id="personal_property_tax"
+                                        placeholder="0" min="0" step="100" onchange="updateSALTTotal()">
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <div class="alert alert-warning py-2">
+                                        <strong>SALT Total: $<span id="salt_total">0</span></strong>
+                                        <span class="float-end">Maximum deduction: $10,000</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h6>Interest Deductions</h6>
+                            <div class="row mb-3">
+                                <div class="col-md-6 mb-3">
+                                    <label for="mortgage_interest" class="form-label">Mortgage Interest (Main
+                                        Home)</label>
                                     <input type="number" class="form-control" id="mortgage_interest" placeholder="0"
                                         min="0" step="100">
+                                    <small class="text-muted">On first $750k of mortgage</small>
                                 </div>
                                 <div class="col-md-6 mb-3">
-                                    <label for="charitable" class="form-label">Charitable Contributions</label>
-                                    <input type="number" class="form-control" id="charitable" placeholder="0" min="0"
-                                        step="100">
+                                    <label for="mortgage_interest_second" class="form-label">Mortgage Interest (Second
+                                        Home)</label>
+                                    <input type="number" class="form-control" id="mortgage_interest_second"
+                                        placeholder="0" min="0" step="100">
                                 </div>
                                 <div class="col-md-6 mb-3">
-                                    <label for="medical" class="form-label">Medical Expenses</label>
+                                    <label for="investment_interest" class="form-label">Investment Interest</label>
+                                    <input type="number" class="form-control" id="investment_interest" placeholder="0"
+                                        min="0" step="100">
+                                    <small class="text-muted">Limited to investment income</small>
+                                </div>
+                            </div>
+
+                            <h6>Other Itemized Deductions</h6>
+                            <div class="row mb-3">
+                                <div class="col-md-6 mb-3">
+                                    <label for="charitable_cash" class="form-label">Charitable - Cash</label>
+                                    <input type="number" class="form-control" id="charitable_cash" placeholder="0"
+                                        min="0" step="100">
+                                    <small class="text-muted">Up to 60% of AGI</small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="charitable_noncash" class="form-label">Charitable - Non-Cash</label>
+                                    <input type="number" class="form-control" id="charitable_noncash" placeholder="0"
+                                        min="0" step="100">
+                                    <small class="text-muted">Up to 30% of AGI</small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="medical" class="form-label">Medical & Dental Expenses</label>
                                     <input type="number" class="form-control" id="medical" placeholder="0" min="0"
                                         step="100">
+                                    <small class="text-muted">Only amount over 7.5% of AGI</small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="casualty_loss" class="form-label">Casualty & Theft Losses</label>
+                                    <input type="number" class="form-control" id="casualty_loss" placeholder="0" min="0"
+                                        step="100">
+                                    <small class="text-muted">Federally declared disasters only</small>
                                 </div>
                             </div>
                         </div>
@@ -243,11 +379,12 @@
                 <div class="card mb-4">
                     <div class="card-header bg-secondary text-white">
                         <h5 class="mb-0">
-                            <i class="fas fa-hand-holding-usd"></i> 2025 Tax Payments
+                            <i class="fas fa-hand-holding-usd"></i> 2025 Tax Payments & Credits
                         </h5>
                     </div>
                     <div class="card-body">
-                        <div class="row">
+                        <h6>Withholdings & Payments</h6>
+                        <div class="row mb-3">
                             <div class="col-md-6 mb-3">
                                 <label for="federal_withheld" class="form-label">Federal Tax Withheld (W-2)</label>
                                 <input type="number" class="form-control" id="federal_withheld" placeholder="0" min="0"
@@ -259,6 +396,29 @@
                                     min="0" step="100">
                             </div>
                         </div>
+
+                        <h6>Tax Credits</h6>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="child_tax_credit_count" class="form-label">Children for CTC</label>
+                                <input type="number" class="form-control" id="child_tax_credit_count" placeholder="0"
+                                    min="0" max="10" step="1">
+                                <small class="text-muted">Under 17 = $2,000 each</small>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="dependent_care_credit" class="form-label">Dependent Care Expenses</label>
+                                <input type="number" class="form-control" id="dependent_care_credit" placeholder="0"
+                                    min="0" step="100">
+                                <small class="text-muted">For credit calculation</small>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="education_credit" class="form-label">Education Credits</label>
+                                <input type="number" class="form-control" id="education_credit" placeholder="0" min="0"
+                                    step="100">
+                                <small class="text-muted">AOTC or LLC</small>
+                            </div>
+                        </div>
+
                         <small class="text-muted">
                             <i class="fas fa-info-circle"></i> IRA withholding is specified per scenario above
                         </small>
@@ -318,6 +478,28 @@
         </div>
     </div>
 </div>
+
+<script>
+    // Update SALT total
+    function updateSALTTotal() {
+        const saltInputs = document.querySelectorAll('.salt-input');
+        let total = 0;
+        saltInputs.forEach(input => {
+            total += parseFloat(input.value) || 0;
+        });
+        document.getElementById('salt_total').textContent = total.toLocaleString();
+
+        // Show warning if over limit
+        const alertDiv = document.querySelector('#itemized_section .alert-warning');
+        if (total > 10000) {
+            alertDiv.classList.remove('alert-warning');
+            alertDiv.classList.add('alert-danger');
+        } else {
+            alertDiv.classList.remove('alert-danger');
+            alertDiv.classList.add('alert-warning');
+        }
+    }
+</script>
 {% endblock %}
 
 {% block extra_js %}
